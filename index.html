@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Genius | Premium Resume Builder</title>
+    <meta name="description" content="Generate ATS-optimized resumes tailored to job descriptions using AI.">
+</head>
+<body>
+    <div id="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="sparkles"></i>
+                <span>ResumeGenius</span>
+            </div>
+
+            <div class="drafts-section">
+                <h3 class="section-title">Your Drafts</h3>
+                <div id="drafts-list">
+                    <!-- Drafts will be injected here -->
+                </div>
+                <button id="btn-new-draft" class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">
+                    <i data-lucide="plus"></i> New Draft
+                </button>
+            </div>
+
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="container">
+                <!-- Navigation Steps -->
+                <div class="steps-nav">
+                    <div class="step active" data-step="1" title="Basic Info">1</div>
+                    <div class="step" data-step="2" title="Target Role">2</div>
+                    <div class="step" data-step="3" title="Experience">3</div>
+                    <div class="step" data-step="4" title="Education">4</div>
+                    <div class="step" data-step="5" title="Skills & Extra">5</div>
+                    <div class="step" data-step="6" title="Preview">6</div>
+                </div>
+
+                <!-- Form Section -->
+                <div id="form-container" class="card animate-fadeIn">
+                    <!-- Step 1: Basic Info -->
+                    <div class="form-step" data-step="1">
+                        <h2 style="margin-bottom: 2rem;">Basic Information</h2>
+                        <div class="form-grid">
+                            <div class="input-group col-span-2">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" placeholder="John Doe">
+                            </div>
+                            <div class="input-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="john@example.com">
+                            </div>
+                            <div class="input-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="text" id="phone" placeholder="+1 (555) 000-0000">
+                            </div>
+                            <div class="input-group col-span-2">
+                                <label for="links">LinkedIn / Portfolio</label>
+                                <input type="text" id="links" placeholder="linkedin.com/in/johndoe">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Target Role -->
+                    <div class="form-step hidden" data-step="2">
+                        <h2 style="margin-bottom: 2rem;">Target Role & JD</h2>
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="targetTitle">Job Title Applying For</label>
+                                <input type="text" id="targetTitle" placeholder="Senior Software Engineer">
+                            </div>
+                            <div class="input-group">
+                                <label for="targetCompany">Company Name</label>
+                                <input type="text" id="targetCompany" placeholder="Google">
+                            </div>
+                            <div class="input-group col-span-2">
+                                <label for="jobDescription">Job Description (JD)</label>
+                                <textarea id="jobDescription" rows="10" placeholder="Paste the job description here..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Experience -->
+                    <div class="form-step hidden" data-step="3">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Work Experience</h2>
+                            <button id="btn-add-exp" class="btn btn-secondary">
+                                <i data-lucide="plus"></i> Add Role
+                            </button>
+                        </div>
+                        <div id="experience-list">
+                            <!-- Experience items will be added here -->
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Education -->
+                    <div class="form-step hidden" data-step="4">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Education</h2>
+                            <button id="btn-add-edu" class="btn btn-secondary">
+                                <i data-lucide="plus"></i> Add Education
+                            </button>
+                        </div>
+                        <div id="education-list">
+                            <!-- Education items will be added here -->
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Skills & Optional -->
+                    <div class="form-step hidden" data-step="5">
+                        <h2 style="margin-bottom: 2rem;">Skills & Achievements</h2>
+                        <div class="form-grid">
+                            <div class="input-group col-span-2">
+                                <label for="technicalSkills">Technical Skills (Comma separated)</label>
+                                <input type="text" id="technicalSkills" placeholder="React, Node.js, Python, AWS...">
+                            </div>
+                            <div class="input-group col-span-2">
+                                <label for="toolsFrameworks">Tools & Frameworks</label>
+                                <input type="text" id="toolsFrameworks" placeholder="Git, Docker, Jenkins, Figma...">
+                            </div>
+                            <div class="input-group col-span-2">
+                                <label for="certifications">Certifications</label>
+                                <textarea id="certifications" rows="3" placeholder="AWS Solutions Architect, PMP..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Preview & AI Actions -->
+                    <div class="form-step hidden" data-step="6">
+                        <div class="preview-header">
+                            <h2>Resume Preview</h2>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button id="btn-improve" class="btn btn-secondary">
+                                    <i data-lucide="wand-2"></i> Optimize AI
+                                </button>
+                                <button id="btn-download" class="btn btn-primary">
+                                    <i data-lucide="download"></i> Download PDF
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="ai-stats" style="margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                            <div class="card" style="padding: 1rem; text-align: center;">
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">ATS Score</div>
+                                <div id="ats-score" style="font-size: 1.5rem; font-weight: 700; color: var(--secondary);">--%</div>
+                            </div>
+                            <div class="card" style="padding: 1rem; text-align: center;">
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Keywords Matched</div>
+                                <div id="keyword-match" style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">0/0</div>
+                            </div>
+                            <div class="card" style="padding: 1rem; text-align: center;">
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Tone</div>
+                                <div id="resume-tone" style="font-size: 1.5rem; font-weight: 700; color: var(--accent);">Professional</div>
+                            </div>
+                        </div>
+
+                        <div id="resume-preview-container" class="preview-container">
+                            <!-- Markdown rendered content goes here -->
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div style="margin-top: 3rem; display: flex; justify-content: space-between;">
+                        <button id="btn-prev" class="btn btn-ghost">
+                            <i data-lucide="arrow-left"></i> Previous
+                        </button>
+                        <button id="btn-next" class="btn btn-primary">
+                            Next <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
